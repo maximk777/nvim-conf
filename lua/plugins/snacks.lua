@@ -5,6 +5,20 @@ return {
     opts = {
       picker = {
         actions = {
+          discard_git_changes = function(picker)
+            local items = picker:selected({ fallback = true })
+            require("util.git_discard").run(items, function(ok, message)
+              vim.schedule(function()
+                if not ok then
+                  Snacks.notify.error(message, { title = "Git Discard" })
+                  return
+                end
+                picker:refresh()
+                vim.cmd.checktime()
+                Snacks.notify.info("Selected Git changes discarded", { title = "Git Discard" })
+              end)
+            end)
+          end,
           -- Скопировать путь относительно корня проекта (cwd)
           copy_relative_path = function(picker, item)
             if not item then
@@ -24,6 +38,15 @@ return {
           end,
         },
         sources = {
+          git_status = {
+            win = {
+              input = {
+                keys = {
+                  ["<C-r>"] = { "discard_git_changes", mode = { "n", "i" }, nowait = true },
+                },
+              },
+            },
+          },
           explorer = {
             hidden = true,
             diagnostics = false,
