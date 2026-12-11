@@ -16,5 +16,6 @@ return {
   },
   config = function(_, opts)
     require("lsp_signature").setup(opts)
+    require("config.lsp_workspace").hook_signature()
   end,
 }
