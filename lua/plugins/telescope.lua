@@ -23,6 +23,26 @@ return {
           },
         },
       },
+      pickers = {
+        find_files = {
+          find_command = {
+            "rg",
+            "--files",
+            "--hidden",
+            "--no-ignore",
+            "--color",
+            "never",
+            "-g",
+            "!.git",
+            "-g",
+            "!node_modules",
+            "-g",
+            "!target",
+            "-g",
+            "!dist",
+          },
+        },
+      },
     },
   },
 }

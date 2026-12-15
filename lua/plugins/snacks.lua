@@ -20,21 +20,28 @@ return {
             end)
           end,
           -- Скопировать путь относительно корня проекта (cwd)
-          copy_relative_path = function(picker, item)
-            if not item then
+          copy_relative_path = function(picker)
+            local items = picker:selected({ fallback = true })
+            if #items == 0 then
               return
             end
-            local path = vim.fn.fnamemodify(item.file, ":.")
-            vim.fn.setreg("+", path)
-            Snacks.notify.info("Yanked relative path:\n" .. path)
+            local paths = vim.tbl_map(function(item)
+              return vim.fn.fnamemodify(item.file, ":.")
+            end, items)
+            vim.fn.setreg("+", table.concat(paths, "\n"), "l")
+            Snacks.notify.info("Yanked relative path:\n" .. table.concat(paths, "\n"))
           end,
           -- Скопировать абсолютный путь
-          copy_absolute_path = function(picker, item)
-            if not item then
+          copy_absolute_path = function(picker)
+            local items = picker:selected({ fallback = true })
+            if #items == 0 then
               return
             end
-            vim.fn.setreg("+", item.file)
-            Snacks.notify.info("Yanked absolute path:\n" .. item.file)
+            local paths = vim.tbl_map(function(item)
+              return item.file
+            end, items)
+            vim.fn.setreg("+", table.concat(paths, "\n"), "l")
+            Snacks.notify.info("Yanked absolute path:\n" .. table.concat(paths, "\n"))
           end,
         },
         sources = {
@@ -49,6 +56,7 @@ return {
           },
           explorer = {
             hidden = true,
+            ignored = true,
             diagnostics = false,
             win = {
               list = {

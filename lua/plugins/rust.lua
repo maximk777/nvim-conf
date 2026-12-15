@@ -4,10 +4,14 @@ return {
     "mrcjkb/rustaceanvim",
     opts = {
       server = {
-        -- Всегда брать rust-analyzer из rustup (совпадает с активным тулчейном),
-        -- а не устаревший homebrew-овский из $PATH — иначе proc-макросы не
-        -- разворачиваются и проект становится весь красный.
-        cmd = { vim.fn.expand("~/.cargo/bin/rust-analyzer") },
+        -- Всегда брать rust-analyzer, совпадающий с тулчейном проекта, а не
+        -- устаревший homebrew-овский из $PATH — иначе `cargo metadata` падает,
+        -- зависимости не грузятся и проект становится весь красный при чистом
+        -- `cargo check`. Хардкод ~/.cargo/bin/rust-analyzer тут не годится: это
+        -- шим rustup, и без нужной компоненты он молча сползает в PATH.
+        cmd = function()
+          return require("util.rust_analyzer").cmd()
+        end,
         default_settings = {
           ["rust-analyzer"] = {
             check = {
