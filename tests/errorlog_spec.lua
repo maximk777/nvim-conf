@@ -89,6 +89,21 @@ describe("errorlog", function()
     assert.truthy(read():find("after takeover"))
   end)
 
+  it("does not wrap the LazyVim replay queue", function()
+    local root = vim.fn.tempname()
+    vim.fn.mkdir(root .. "/lazyvim/util", "p")
+    local file = root .. "/lazyvim/util/init.lua"
+    vim.fn.writefile({ "return function() end" }, file)
+    local queue = assert(loadfile(file))()
+    vim.notify = queue
+
+    errorlog.tick()
+
+    assert.equals(queue, vim.notify)
+    vim.notify = errorlog.wrapped
+    vim.fn.delete(root, "rf")
+  end)
+
   it("reads noice notifications through its manager", function()
     local added = {}
     package.loaded["noice.message.manager"] = {

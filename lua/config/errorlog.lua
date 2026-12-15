@@ -228,11 +228,13 @@ local function hook_noice()
   manager.add = M.noice_add
 end
 
+--- detects the LazyVim queue
+local function is_lazyvim_queue(fn)
+  return type(fn) == "function" and debug.getinfo(fn, "S").source:find("lazyvim/util/init%.lua$") ~= nil
+end
+
 local function wrap_notify()
-  if noice_owns_notify() then
-    return
-  end
-  if vim.notify == M.wrapped then
+  if noice_owns_notify() or vim.notify == M.wrapped or is_lazyvim_queue(vim.notify) then
     return
   end
   local base = vim.notify

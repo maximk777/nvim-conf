@@ -1,8 +1,9 @@
--- lua/plugins/snacks.lua — explorer config
+-- lua/plugins/snacks.lua — explorer and bigfile config
 return {
   {
     "folke/snacks.nvim",
     opts = {
+      bigfile = { line_length = 262144 },
       picker = {
         actions = {
           discard_git_changes = function(picker)
