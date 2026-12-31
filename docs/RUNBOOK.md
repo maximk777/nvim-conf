@@ -238,6 +238,7 @@
 | Russian layout surfaces | `langmap` задан, обёртка `getcharstr` стоит, langmapper загружен |
 | LSP servers can start | у включённых серверов исполняется `cmd`, `JAVA_HOME` это настоящий JDK нужной версии |
 | LSP dead-workspace guard armed | обработчик `window/showMessage` в `vim.lsp.config("*")` и обёртка `vim.lsp.start` стоят на месте |
+| LSP snippet rewrite armed | обёртка `vim.lsp.client.request` стоит на месте |
 | no orphan embedded nvim | нет процессов `nvim --embed` с мёртвым родителем |
 | which-key pointer guard armed | событие мыши закрывает меню which-key, обёртка `State.getchar` на месте |
 | which-key triggers stay ASCII | обёртка `Triggers.update` на месте, среди триггеров нет кириллицы |
@@ -267,5 +268,6 @@
 - После `:Lazy update` парсеры пересобираются сами; сверки ради смотрим пункт деревьев в `:ConfigDoctor`.
 - Новые настройки языкового сервера сверяем с документацией его установленной версии. Пустой `init_options` в Lua это массив на проводе, объектом его делает страховка из `lua/plugins/lsp.lua`.
 - После обновления which-key или langmapper запускаем `:ConfigDoctor`: четыре обёртки стоят на внутренних функциях этих плагинов.
+- После обновления Neovim запускаем `:ConfigDoctor`: обёртка `vim.lsp.client.request` в `lua/util/lsp_snippet.lua` зависит от сигнатуры `Client:request(method, params, handler, bufnr)` и от формата плейсхолдеров gopls `${N:имя тип}`.
 - После обновления LazyVim или snacks открываем JSON с длинной строкой при старте (`nvim <файл>`): файл получает `filetype=json`, редактор отвечает сразу. Очередь уведомлений LazyVim опознаётся по файлу `lazyvim/util/init.lua`, порог `bigfile` лежит в `lua/plugins/snacks.lua`.
 - На Neovim 0.13 перевод n-маппингов в langmapper можно снять: PR neovim/neovim#40148 учит `'langmap'` запускать пользовательские маппинги для кириллицы. Перед этим ждём закрытия #43003 (многоклавишный маппинг не ждёт вторую клавишу) и проверки #42850 (Ctrl-маппинги).

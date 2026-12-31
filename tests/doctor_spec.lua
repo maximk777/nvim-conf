@@ -166,4 +166,27 @@ describe("doctor", function()
     workspace.setup()
     assert.is_true(guard().ok)
   end)
+
+  it("checks the LSP snippet rewrite guard", function()
+    local snippet = require("util.lsp_snippet")
+    require("vim.lsp")
+    local start = vim.lsp.client.request
+    local function guard()
+      for _, result in ipairs(doctor.checks()) do
+        if result.name == "LSP snippet rewrite armed" then
+          return result
+        end
+      end
+    end
+
+    snippet.base, snippet.wrapped = nil, nil
+    assert.is_false(guard().ok)
+    assert.truthy(guard().detail:find("wrapper is gone", 1, true))
+
+    snippet.setup()
+    assert.is_true(guard().ok)
+
+    vim.lsp.client.request = start
+    snippet.base, snippet.wrapped = nil, nil
+  end)
 end)

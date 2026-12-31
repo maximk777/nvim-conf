@@ -242,6 +242,13 @@ local function sync_checks()
     "window/showMessage or vim.lsp.start wrapper is gone, see docs/RUNBOOK.md"
   )
 
+  local snippet = require("util.lsp_snippet")
+  add(
+    results,
+    "LSP snippet rewrite armed",
+    snippet.armed(),
+    "vim.lsp.client.request wrapper is gone, see docs/RUNBOOK.md"
+  )
 
   return results
 end
