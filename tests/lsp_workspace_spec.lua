@@ -258,34 +258,4 @@ describe("lsp workspace", function()
 
     vim.lsp.handlers[method] = base
   end)
-
-  it("hooks lsp_signature ignore_error", function()
-    local saved = _G._LSP_SIG_CFG
-    local calls = 0
-    _G._LSP_SIG_CFG = {
-      ignore_error = function()
-        calls = calls + 1
-        return "base"
-      end,
-    }
-
-    workspace.hook_signature()
-    workspace.hook_signature()
-    assert.is_true(workspace.signature_armed())
-
-    show(dead_id, fatal_message)
-    assert.is_true(_G._LSP_SIG_CFG.ignore_error(no_views, ctx(dead_id)))
-    assert.equals("base", _G._LSP_SIG_CFG.ignore_error(no_views, ctx(9)))
-    assert.equals(1, calls)
-
-    _G._LSP_SIG_CFG = nil
-    workspace.hook_signature()
-    assert.is_false(workspace.signature_armed())
-    local filter = workspace.signature_filter
-    workspace.signature_filter = nil
-    _G._LSP_SIG_CFG = { ignore_error = nil }
-    assert.is_false(workspace.signature_armed())
-    workspace.signature_filter = filter
-    _G._LSP_SIG_CFG = saved
-  end)
 end)

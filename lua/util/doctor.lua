@@ -241,9 +241,7 @@ local function sync_checks()
     workspace.armed(),
     "window/showMessage or vim.lsp.start wrapper is gone, see docs/RUNBOOK.md"
   )
-  guarded(results, "lsp_signature ignores dead clients", package.loaded["lsp_signature"] ~= nil, function()
-    return workspace.signature_armed(), "dead client errors are ignored"
-  end, "lsp_signature ignore_error wrapper is gone, see docs/RUNBOOK.md", "lsp_signature is not loaded yet")
+
 
   return results
 end

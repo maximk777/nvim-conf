@@ -118,7 +118,6 @@ describe("doctor", function()
       "which-key triggers stay ASCII",
       "langmapper keeps real mappings",
       "gr never falls to the builtin",
-      "lsp_signature ignores dead clients",
     }) do
       assert.is_true(by_name[name].ok, name)
       assert.truthy(by_name[name].detail:find("not loaded yet", 1, true), name)
@@ -166,28 +165,5 @@ describe("doctor", function()
     vim.lsp.start = start
     workspace.setup()
     assert.is_true(guard().ok)
-
-    local saved_signature, saved_config = package.loaded["lsp_signature"], _G._LSP_SIG_CFG
-    package.loaded["lsp_signature"] = {}
-    local function signature()
-      for _, result in ipairs(doctor.checks()) do
-        if result.name == "lsp_signature ignores dead clients" then
-          return result
-        end
-      end
-    end
-
-    assert.is_false(signature().ok)
-    assert.truthy(signature().detail:find("ignore_error wrapper is gone", 1, true))
-
-    _G._LSP_SIG_CFG = {
-      ignore_error = function()
-        return false
-      end,
-    }
-    workspace.hook_signature()
-    assert.is_true(signature().ok)
-
-    package.loaded["lsp_signature"], _G._LSP_SIG_CFG = saved_signature, saved_config
   end)
 end)

@@ -52,25 +52,6 @@ function M.armed()
   return installed and handlers[show_method] == M.on_show and vim.lsp.start == M.on_start
 end
 
----@return boolean
-function M.signature_armed()
-  local config = _G._LSP_SIG_CFG
-  return config ~= nil and M.signature_filter ~= nil and config.ignore_error == M.signature_filter
-end
-
---- hooks lsp_signature ignore_error
-function M.hook_signature()
-  local config = _G._LSP_SIG_CFG
-  if config == nil or type(config.ignore_error) ~= "function" or config.ignore_error == M.signature_filter then
-    return
-  end
-  local ignore = config.ignore_error
-  M.signature_filter = function(err, ctx, config_)
-    return M.is_dead(ctx and ctx.client_id) or ignore(err, ctx, config_)
-  end
-  config.ignore_error = M.signature_filter
-end
-
 local function kill(client, message)
   dead[key(client.config)] = true
   dead_ids[client.id] = true
